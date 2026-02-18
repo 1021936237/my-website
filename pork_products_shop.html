@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猪副产品在线商城</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        /* 头部样式 */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* 导航按钮 */
+        .nav-buttons {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .nav-btn.active {
+            background: white;
+            color: #667eea;
+        }
+
+        /* 页面切换 */
+        .page {
+            display: none;
+            padding: 30px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* 产品网格 */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #ddd;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            max-height: 60px;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 1.5em;
+            color: #e74c3c;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .product-location {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .select-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .select-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .select-btn.selected {
+            background: #27ae60;
+        }
+
+        /* 管理后台样式 */
+        .admin-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .admin-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        }
+
+        /* 产品列表管理 */
+        .product-list-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product-list-info {
+            flex: 1;
+        }
+
+        .product-list-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .product-list-actions button {
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+
+        /* 购物车 */
+        .cart-section {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            min-width: 300px;
+            max-height: 500px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .cart-header {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-badge {
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+        }
+
+        .cart-item {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .cart-item-price {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .cart-remove {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+
+        .cart-total {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #ddd;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* 留言区域 */
+        .message-form {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .message-form h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .modal-close {
+            float: right;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        /* 图片预览 */
+        .image-preview {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .nav-buttons {
+                position: static;
+                justify-content: center;
+                margin-top: 20px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-section {
+                bottom: 10px;
+                right: 10px;
+                left: 10px;
+                min-width: auto;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .empty-state-text {
+            font-size: 1.2em;
+        }
+
+        /* 付款信息样式 */
+        .payment-info-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 2px dashed #667eea;
+        }
+
+        .payment-info-box h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .payment-detail {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .payment-detail-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .payment-detail-value {
+            color: #333;
+            font-size: 1.1em;
+            font-weight: bold;
+            word-break: break-all;
+        }
+
+        .qr-code-placeholder {
+            width: 200px;
+            height: 200px;
+            background: white;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px auto;
+            font-size: 80px;
+            color: #ddd;
+        }
+
+        .qr-code-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .payment-note {
+            background: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+
+        .copy-btn:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>🐷 猪副产品在线商城</h1>
+            <p>新鲜优质猪副产品，直供全国</p>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showPage('shop')">商城首页</button>
+                <button class="nav-btn" onclick="showPage('admin')">管理后台</button>
+            </div>
+        </div>
+
+        <!-- 商城页面 -->
+        <div id="shop-page" class="page active">
+            <div class="products-grid" id="products-container">
+                <!-- 产品卡片将动态加载 -->
+            </div>
+
+            <!-- 留言表单 -->
+            <div class="message-form">
+                <h3>📝 留言订购</h3>
+                <div class="form-group">
+                    <label>您的姓名</label>
+                    <input type="text" id="customer-name" placeholder="请输入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label>联系电话</label>
+                    <input type="tel" id="customer-phone" placeholder="请输入您的联系电话">
+                </div>
+                <div class="form-group">
+                    <label>收货地址</label>
+                    <input type="text" id="customer-address" placeholder="请输入您的收货地址">
+                </div>
+                <div class="form-group">
+                    <label>选择发货地点</label>
+                    <select id="shipping-location">
+                        <option value="北京">北京</option>
+                        <option value="上海">上海</option>
+                        <option value="广州">广州</option>
+                        <option value="深圳">深圳</option>
+                        <option value="成都">成都</option>
+                        <option value="重庆">重庆</option>
+                        <option value="武汉">武汉</option>
+                        <option value="西安">西安</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>付款方式</label>
+                    <select id="payment-method" onchange="showPaymentInfo()">
+                        <option value="">请选择付款方式</option>
+                        <option value="微信支付">微信支付</option>
+                        <option value="支付宝">支付宝</option>
+                        <option value="银行转账">银行转账</option>
+                        <option value="货到付款">货到付款</option>
+                    </select>
+                </div>
+                <div id="payment-info" style="display:none;" class="payment-info-box">
+                    <!-- 付款信息将动态显示 -->
+                </div>
+                <div class="form-group">
+                    <label>留言内容</label>
+                    <textarea id="customer-message" placeholder="请输入您的需求或留言..."></textarea>
+                </div>
+                <button class="btn btn-success" onclick="submitOrder()">提交订单</button>
+            </div>
+        </div>
+
+        <!-- 管理后台页面 -->
+        <div id="admin-page" class="page">
+            <!-- 添加产品表单 -->
+            <div class="admin-section">
+                <h2>➕ 添加新产品</h2>
+                <div class="form-group">
+                    <label>产品名称</label>
+                    <input type="text" id="product-name" placeholder="例如：猪耳朵">
+                </div>
+                <div class="form-group">
+                    <label>产品描述</label>
+                    <textarea id="product-desc" placeholder="详细描述产品特点、品质等信息..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>产品价格 (元/斤)</label>
+                    <input type="number" id="product-price" placeholder="例如：25.00" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>发货地点</label>
+                    <input type="text" id="product-location" placeholder="例如：山东青岛">
+                </div>
+                <div class="form-group">
+                    <label>产品图片URL</label>
+                    <input type="url" id="product-image" placeholder="https://example.com/image.jpg" onchange="previewImage()">
+                    <img id="image-preview" class="image-preview" style="display:none;">
+                </div>
+                <button class="btn" onclick="addProduct()">添加产品</button>
+                <button class="btn btn-danger" onclick="clearForm()">清空表单</button>
+            </div>
+
+            <!-- 产品列表管理 -->
+            <div class="admin-section">
+                <h2>📦 产品列表管理</h2>
+                <div id="product-list-container">
+                    <!-- 产品列表将动态加载 -->
+                </div>
+            </div>
+
+            <!-- 付款方式设置 -->
+            <div class="admin-section">
+                <h2>💳 付款方式设置</h2>
+                <div class="form-group">
+                    <label>微信收款账号</label>
+                    <input type="text" id="wechat-account" placeholder="微信号或手机号" value="">
+                </div>
+                <div class="form-group">
+                    <label>微信收款二维码URL（可选）</label>
+                    <input type="url" id="wechat-qr" placeholder="https://example.com/wechat-qr.jpg">
+                </div>
+                <div class="form-group">
+                    <label>支付宝收款账号</label>
+                    <input type="text" id="alipay-account" placeholder="支付宝账号或手机号" value="">
+                </div>
+                <div class="form-group">
+                    <label>支付宝收款二维码URL（可选）</label>
+                    <input type="url" id="alipay-qr" placeholder="https://example.com/alipay-qr.jpg">
+                </div>
+                <div class="form-group">
+                    <label>银行名称</label>
+                    <input type="text" id="bank-name" placeholder="例如：中国工商银行" value="">
+                </div>
+                <div class="form-group">
+                    <label>银行账号</label>
+                    <input type="text" id="bank-account" placeholder="银行卡号" value="">
+                </div>
+                <div class="form-group">
+                    <label>开户人姓名</label>
+                    <input type="text" id="bank-holder" placeholder="持卡人姓名" value="">
+                </div>
+                <button class="btn btn-success" onclick="savePaymentInfo()">保存付款信息</button>
+            </div>
+
+            <!-- 订单查看 -->
+            <div class="admin-section">
+                <h2>📋 客户订单</h2>
+                <div id="orders-container">
+                    <!-- 订单列表将动态加载 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 购物车悬浮窗 -->
+    <div class="cart-section" id="cart-section">
+        <div class="cart-header">
+            🛒 已选产品
+            <span class="cart-badge" id="cart-count">0</span>
+        </div>
+        <div id="cart-items">
+            <!-- 购物车项目将动态加载 -->
+        </div>
+        <div class="cart-total" id="cart-total">
+            总计: ¥0.00
+        </div>
+    </div>
+
+    <script>
+        // 数据存储
+        let products = JSON.parse(localStorage.getItem('products')) || [];
+        let selectedProducts = [];
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+        // 初始化
+        window.onload = function() {
+            // 添加示例数据（首次运行）
+            if (products.length === 0) {
+                products = [
+                    {
+                        id: Date.now(),
+                        name: '新鲜猪耳朵',
+                        desc: '精选优质猪耳朵，肉质厚实，口感Q弹，适合卤制、凉拌等多种烹饪方式。',
+                        price: 25.00,
+                        location: '山东青岛',
+                        image: ''
+                    },
+                    {
+                        id: Date.now() + 1,
+                        name: '猪蹄',
+                        desc: '新鲜猪蹄，胶原蛋白丰富，适合炖汤、红烧，营养美味。',
+                        price: 18.00,
+                        location: '河南郑州',
+                        image: ''
+                    },
+                    {
+                        id: Date.now() + 2,
+                        name: '猪肝',
+                        desc: '新鲜猪肝，富含铁元素，适合炒食，营养价值高。',
+                        price: 15.00,
+                        location: '四川成都',
+                        image: ''
+                    }
+                ];
+                localStorage.setItem('products', JSON.stringify(products));
+            }
+            renderProducts();
+            renderProductList();
+            renderOrders();
+        };
+
+        // 页面切换
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+            if (page === 'shop') {
+                document.getElementById('shop-page').classList.add('active');
+                document.querySelectorAll('.nav-btn')[0].classList.add('active');
+                renderProducts();
+            } else {
+                document.getElementById('admin-page').classList.add('active');
+                document.querySelectorAll('.nav-btn')[1].classList.add('active');
+                renderProductList();
+                renderOrders();
+            }
+        }
+
+        // 渲染产品列表（商城）
+        function renderProducts() {
+            const container = document.getElementById('products-container');
+            if (products.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📦</div>
+                        <div class="empty-state-text">暂无产品，请在管理后台添加产品</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        ${product.image ? `<img src="${product.image}" alt="${product.name}">` : '🥓'}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-desc">${product.desc}</div>
+                        <div class="product-price">¥${product.price.toFixed(2)}/斤</div>
+                        <div class="product-location">📍 发货地: ${product.location}</div>
+                        <button class="select-btn ${isSelected(product.id) ? 'selected' : ''}"
+                                onclick="toggleProduct(${product.id})">
+                            ${isSelected(product.id) ? '✓ 已选择' : '选择产品'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 渲染产品列表（管理后台）
+        function renderProductList() {
+            const container = document.getElementById('product-list-container');
+            if (products.length === 0) {
+                container.innerHTML = '<p style="text-align:center;color:#999;">暂无产品</p>';
+                return;
+            }
+
+            container.innerHTML = products.map(product => `
+                <div class="product-list-item">
+                    <div class="product-list-info">
+                        <strong>${product.name}</strong> - ¥${product.price.toFixed(2)}/斤
+                        <br><small style="color:#999;">发货地: ${product.location}</small>
+                    </div>
+                    <div class="product-list-actions">
+                        <button class="btn" onclick="editProduct(${product.id})">编辑</button>
+                        <button class="btn btn-danger" onclick="deleteProduct(${product.id})">删除</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 渲染订单列表
+        function renderOrders() {
+            const container = document.getElementById('orders-container');
+            if (orders.length === 0) {
+                container.innerHTML = '<p style="text-align:center;color:#999;">暂无订单</p>';
+                return;
+            }
+
+            container.innerHTML = orders.map((order, index) => `
+                <div class="product-list-item">
+                    <div class="product-list-info">
+                        <strong>订单 #${index + 1}</strong> - ${order.name} (${order.phone})
+                        <br><small>收货地址: ${order.address}</small>
+                        <br><small>发货地点: ${order.shipping}</small>
+                        <br><small>选购产品: ${order.products.map(p => p.name).join(', ')}</small>
+                        <br><small>留言: ${order.message || '无'}</small>
+                        <br><small style="color:#999;">下单时间: ${order.date}</small>
+                    </div>
+                    <div class="product-list-actions">
+                        <button class="btn btn-danger" onclick="deleteOrder(${index})">删除</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 图片预览
+        function previewImage() {
+            const url = document.getElementById('product-image').value;
+            const preview = document.getElementById('image-preview');
+            if (url) {
+                preview.src = url;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        // 添加产品
+        function addProduct() {
+            const name = document.getElementById('product-name').value.trim();
+            const desc = document.getElementById('product-desc').value.trim();
+            const price = parseFloat(document.getElementById('product-price').value);
+            const location = document.getElementById('product-location').value.trim();
+            const image = document.getElementById('product-image').value.trim();
+
+            if (!name || !desc || !price || !location) {
+                alert('请填写完整的产品信息！');
+                return;
+            }
+
+            const product = {
+                id: Date.now(),
+                name,
+                desc,
+                price,
+                location,
+                image
+            };
+
+            products.push(product);
+            localStorage.setItem('products', JSON.stringify(products));
+
+            alert('产品添加成功！');
+            clearForm();
+            renderProductList();
+        }
+
+        // 清空表单
+        function clearForm() {
+            document.getElementById('product-name').value = '';
+            document.getElementById('product-desc').value = '';
+            document.getElementById('product-price').value = '';
+            document.getElementById('product-location').value = '';
+            document.getElementById('product-image').value = '';
+            document.getElementById('image-preview').style.display = 'none';
+        }
+
+        // 编辑产品
+        function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById('product-name').value = product.name;
+            document.getElementById('product-desc').value = product.desc;
+            document.getElementById('product-price').value = product.price;
+            document.getElementById('product-location').value = product.location;
+            document.getElementById('product-image').value = product.image || '';
+
+            if (product.image) {
+                document.getElementById('image-preview').src = product.image;
+                document.getElementById('image-preview').style.display = 'block';
+            }
+
+            // 删除旧产品，准备重新添加
+            deleteProduct(id, true);
+            alert('产品信息已加载到表单，修改后点击"添加产品"保存');
+        }
+
+        // 删除产品
+        function deleteProduct(id, silent = false) {
+            if (!silent && !confirm('确定要删除这个产品吗？')) return;
+
+            products = products.filter(p => p.id !== id);
+            localStorage.setItem('products', JSON.stringify(products));
+            renderProductList();
+            renderProducts();
+        }
+
+        // 删除订单
+        function deleteOrder(index) {
+            if (!confirm('确定要删除这个订单吗？')) return;
+
+            orders.splice(index, 1);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            renderOrders();
+        }
+
+        // 选择/取消产品
+        function toggleProduct(id) {
+            const product = products.find(p => p.id === id);
+            const index = selectedProducts.findIndex(p => p.id === id);
+
+            if (index > -1) {
+                selectedProducts.splice(index, 1);
+            } else {
+                selectedProducts.push(product);
+            }
+
+            updateCart();
+            renderProducts();
+        }
+
+        // 判断产品是否已选择
+        function isSelected(id) {
+            return selectedProducts.some(p => p.id === id);
+        }
+
+        // 更新购物车
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+
+            if (selectedProducts.length === 0) {
+                cartItems.innerHTML = '<p style="text-align:center;color:#999;">未选择产品</p>';
+                cartCount.textContent = '0';
+                cartTotal.textContent = '总计: ¥0.00';
+                return;
+            }
+
+            const total = selectedProducts.reduce((sum, p) => sum + p.price, 0);
+
+            cartItems.innerHTML = selectedProducts.map(product => `
+                <div class="cart-item">
+                    <div>
+                        <div class="cart-item-name">${product.name}</div>
+                        <div class="cart-item-price">¥${product.price.toFixed(2)}/斤</div>
+                    </div>
+                    <button class="cart-remove" onclick="toggleProduct(${product.id})">移除</button>
+                </div>
+            `).join('');
+
+            cartCount.textContent = selectedProducts.length;
+            cartTotal.textContent = `总计: ¥${total.toFixed(2)}`;
+        }
+
+        // 提交订单
+        function submitOrder() {
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+            const shipping = document.getElementById('shipping-location').value;
+            const message = document.getElementById('customer-message').value.trim();
+
+            if (!name || !phone || !address) {
+                alert('请填写完整的联系信息！');
+                return;
+            }
+
+            if (selectedProducts.length === 0) {
+                alert('请至少选择一个产品！');
+                return;
+            }
+
+            const order = {
+                name,
+                phone,
+                address,
+                shipping,
+                message,
+                products: [...selectedProducts],
+                date: new Date().toLocaleString('zh-CN')
+            };
+
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+
+            alert(`订单提交成功！\n\n我们会尽快与您联系确认订单。\n感谢您的订购！`);
+
+            // 清空表单和购物车
+            document.getElementById('customer-name').value = '';
+            document.getElementById('customer-phone').value = '';
+            document.getElementById('customer-address').value = '';
+            document.getElementById('customer-message').value = '';
+            selectedProducts = [];
+            updateCart();
+            renderProducts();
+        }
+    </script>
+</body>
+</html>
